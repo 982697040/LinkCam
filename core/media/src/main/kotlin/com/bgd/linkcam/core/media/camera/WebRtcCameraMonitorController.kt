@@ -1,15 +1,22 @@
 package com.bgd.linkcam.core.media.camera
 
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
+import android.os.BatteryManager
 import android.view.View
 import com.bgd.linkcam.core.common.logger.AppLogger
 import com.bgd.linkcam.core.media.network.LanAddressResolver
+import com.bgd.linkcam.core.media.network.LanNsdAdvertiser
+import com.bgd.linkcam.core.media.signaling.LanSignalingListener
+import com.bgd.linkcam.core.media.signaling.LanSignalingServerManager
 import com.bgd.linkcam.core.model.CameraLensFacing
 import com.bgd.linkcam.core.model.CameraStreamConfig
 import com.bgd.linkcam.core.model.MonitorServicePhase
 import com.bgd.linkcam.core.model.MonitorSessionState
+import com.bgd.linkcam.core.model.SignalingMessage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,19 +38,21 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * 基于 WebRTC 的摄像端采集与本地预览核心实现（阶段 1 奠基引擎）
+ * 基于 WebRTC 的摄像端采集、局域网信令服务与 NSD 广播核心控制器
  *
  * 设计要点：
- * 1. 全应用复用同一 [EglBase] 与 [PeerConnectionFactory]，后续阶段接入 `PeerConnection` 推流
- *    与 `CameraMonitorService` 前台保活时可直接复用现有的 [VideoTrack]，无需重启相机。
- * 2. 将本地预览视图（[SurfaceViewRenderer]）与采集管线彻底解耦：进入伪黑屏省电模式或退后台时
- *    仅执行 `removeSink` 停止屏幕绘制，后台采集管线保持畅通。
- * 3. 所有底层硬件调用均做防御性异常捕获与状态同步，杜绝无摄像头模拟器或硬件占用导致的崩溃。
+ * 1. 全应用复用同一 [EglBase] 与 [PeerConnectionFactory]，阶段 3 接入 `PeerConnection` 与音频对讲时
+ *    直接复用当前 [VideoTrack]，无需重启相机。
+ * 2. 开启监控服务时自动启动内嵌 WebSocket 信令服务端，并在端口绑定成功后注册 `_linkcam._tcp.` NSD 广播。
+ * 3. 查看端握手成功后立即同步设备电量/镜头/补光灯/静音状态，并实时响应远程控制指令（切镜头、补光灯、静音）。
+ * 4. 本地预览视图（[SurfaceViewRenderer]）与底层采集管线解耦：进伪黑屏或退后台仅解绑绘制，不断采集。
  */
 @Singleton
 class WebRtcCameraMonitorController @Inject constructor(
     @param:ApplicationContext private val appContext: Context,
     private val lanAddressResolver: LanAddressResolver,
+    private val signalingServerManager: LanSignalingServerManager,
+    private val nsdAdvertiser: LanNsdAdvertiser,
 ) : CameraMonitorController {
 
     private val lock = Any()
@@ -148,19 +157,21 @@ class WebRtcCameraMonitorController @Inject constructor(
             activeConfig = config
             val current = _sessionState.value
             if (current.isServiceActive) {
-                // 停止监控服务，回退到仅本地预览状态
+                nsdAdvertiser.stop()
+                signalingServerManager.stop()
                 _sessionState.update { state ->
                     state.copy(
                         phase = if (isCapturing) MonitorServicePhase.PREVIEW_ONLY else MonitorServicePhase.IDLE,
+                        isNsdAdvertising = false,
                         connectedViewers = 0,
+                        connectedViewerName = null,
                         isIntercomActive = false,
                         startedAtEpochMs = null,
                         errorMessage = null,
                     )
                 }
-                AppLogger.i(TAG, "局域网监控服务已停止")
+                AppLogger.i(TAG, "局域网监控服务（信令 + NSD 广播）已停止")
             } else {
-                // 启动监控服务（确保相机已就绪，阶段 2 将在此挂载 WebSocket 信令与 NSD 广播）
                 if (!isCapturing) {
                     startPreview(config)
                 }
@@ -173,11 +184,22 @@ class WebRtcCameraMonitorController @Inject constructor(
                         phase = MonitorServicePhase.LISTENING,
                         localIpAddress = ip,
                         signalingPort = config.signalingPort,
+                        isNsdAdvertising = false,
+                        connectedViewers = 0,
+                        connectedViewerName = null,
                         startedAtEpochMs = System.currentTimeMillis(),
                         errorMessage = null,
                     )
                 }
-                AppLogger.i(TAG, "局域网监控服务已进入监听就绪状态: ws://${ip ?: "offline"}:${config.signalingPort}")
+                signalingServerManager.start(
+                    port = config.signalingPort,
+                    deviceName = config.deviceName,
+                    listener = signalingListener,
+                )
+                AppLogger.i(
+                    TAG,
+                    "正在启动局域网监控服务: ws://${ip ?: "offline"}:${config.signalingPort} (name=${config.deviceName})",
+                )
             }
         }
     }
@@ -191,6 +213,28 @@ class WebRtcCameraMonitorController @Inject constructor(
             }
             if (isCapturing && (previous.resolution != config.resolution || previous.fps != config.fps)) {
                 applyCaptureFormatLocked(config)
+            }
+
+            if (_sessionState.value.isServiceActive) {
+                if (previous.signalingPort != config.signalingPort) {
+                    // 监听端口变更：注销旧 NSD 并重启信令服务端，绑定成功后由回调自动重新注册 NSD
+                    nsdAdvertiser.stop { advertising ->
+                        _sessionState.update { it.copy(isNsdAdvertising = advertising) }
+                    }
+                    signalingServerManager.start(
+                        port = config.signalingPort,
+                        deviceName = config.deviceName,
+                        listener = signalingListener,
+                    )
+                } else if (previous.deviceName != config.deviceName) {
+                    signalingServerManager.updateDeviceName(config.deviceName)
+                    nsdAdvertiser.start(
+                        deviceName = config.deviceName,
+                        port = config.signalingPort,
+                    ) { advertising ->
+                        _sessionState.update { it.copy(isNsdAdvertising = advertising) }
+                    }
+                }
             }
         }
     }
@@ -213,6 +257,7 @@ class WebRtcCameraMonitorController @Inject constructor(
                             isTorchAvailable = torchSupported,
                         )
                     }
+                    pushDeviceStatusToViewer()
                     AppLogger.i(TAG, "已切换摄像头: lens=$newFacing")
                 }
 
@@ -237,6 +282,7 @@ class WebRtcCameraMonitorController @Inject constructor(
         return runCatching {
             cameraManager.setTorchMode(cameraId, targetEnabled)
             _sessionState.update { it.copy(isTorchEnabled = targetEnabled) }
+            pushDeviceStatusToViewer()
             AppLogger.i(TAG, "补光灯状态已更新: enabled=$targetEnabled")
             true
         }.onFailure { throwable ->
@@ -251,6 +297,7 @@ class WebRtcCameraMonitorController @Inject constructor(
             AppLogger.i(TAG, "麦克风静音状态切换: muted=$muted")
             current.copy(isMicMuted = muted)
         }
+        pushDeviceStatusToViewer()
     }
 
     override fun refreshNetworkAddress() {
@@ -298,6 +345,113 @@ class WebRtcCameraMonitorController @Inject constructor(
                 }
             }
         }
+    }
+
+    /** 局域网 WebSocket 信令服务端回调处理器 */
+    private val signalingListener = object : LanSignalingListener {
+
+        override fun onServerStarted(boundPort: Int) {
+            val deviceName = synchronized(lock) { activeConfig.deviceName }
+            val ip = lanAddressResolver.resolveLocalIpv4Address()
+            _sessionState.update { current ->
+                current.copy(
+                    localIpAddress = ip,
+                    signalingPort = boundPort,
+                    errorMessage = null,
+                )
+            }
+            // WebSocket 端口成功绑定后再开启局域网 mDNS 广播，避免广播无效端口
+            nsdAdvertiser.start(
+                deviceName = deviceName,
+                port = boundPort,
+            ) { advertising ->
+                _sessionState.update { it.copy(isNsdAdvertising = advertising) }
+            }
+        }
+
+        override fun onServerError(message: String) {
+            nsdAdvertiser.stop()
+            signalingServerManager.stop()
+            _sessionState.update { current ->
+                current.copy(
+                    phase = MonitorServicePhase.ERROR,
+                    isNsdAdvertising = false,
+                    connectedViewers = 0,
+                    connectedViewerName = null,
+                    isIntercomActive = false,
+                    startedAtEpochMs = null,
+                    errorMessage = message,
+                )
+            }
+        }
+
+        override fun onViewerConnected(clientName: String) {
+            _sessionState.update { current ->
+                current.copy(
+                    connectedViewers = 1,
+                    connectedViewerName = clientName,
+                )
+            }
+            pushDeviceStatusToViewer()
+        }
+
+        override fun onViewerDisconnected(reason: String) {
+            _sessionState.update { current ->
+                current.copy(
+                    phase = if (current.isServiceActive) MonitorServicePhase.LISTENING else current.phase,
+                    connectedViewers = 0,
+                    connectedViewerName = null,
+                    isIntercomActive = false,
+                )
+            }
+        }
+
+        override fun onAnswerReceived(sdp: String) {
+            AppLogger.d(TAG, "收到查看端 SDP Answer（长度=${sdp.length}），阶段 3 接入 PeerConnection")
+        }
+
+        override fun onIceCandidateReceived(sdpMid: String, sdpMLineIndex: Int, candidate: String) {
+            AppLogger.d(TAG, "收到查看端 ICE Candidate（mid=$sdpMid, index=$sdpMLineIndex），阶段 3 接入 PeerConnection")
+        }
+
+        override fun onRemoteCommandReceived(action: String, payload: String?) {
+            when (action) {
+                SignalingMessage.ACTION_SWITCH_CAMERA -> switchCamera()
+                SignalingMessage.ACTION_TOGGLE_TORCH -> toggleTorch()
+                SignalingMessage.ACTION_TOGGLE_MIC -> toggleMicMute()
+                else -> AppLogger.w(TAG, "收到未识别的远程控制指令: action=$action")
+            }
+        }
+    }
+
+    /** 将摄像端实时硬件与电量状态推送给当前在线的查看端 */
+    private fun pushDeviceStatusToViewer() {
+        val state = _sessionState.value
+        if (state.connectedViewers <= 0) return
+
+        val (batteryPercent, isCharging) = readCurrentBatterySnapshot()
+        signalingServerManager.sendToActiveClient(
+            SignalingMessage.DeviceStatus(
+                batteryPercent = batteryPercent,
+                isCharging = isCharging,
+                lensFacing = state.lensFacing,
+                torchEnabled = state.isTorchEnabled,
+                micMuted = state.isMicMuted,
+            ),
+        )
+    }
+
+    private fun readCurrentBatterySnapshot(): Pair<Int, Boolean> {
+        return runCatching {
+            val sticky = appContext.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            val level = sticky?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+            val scale = sticky?.getIntExtra(BatteryManager.EXTRA_SCALE, 100) ?: 100
+            val percent = if (level >= 0 && scale > 0) (level * 100 / scale).coerceIn(0, 100) else 100
+            val status = sticky?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
+            val charging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
+                status == BatteryManager.BATTERY_STATUS_FULL
+            percent to charging
+        }.getOrDefault(100 to false)
     }
 
     private fun ensureEglBaseLocked() {

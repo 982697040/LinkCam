@@ -7,6 +7,8 @@
     <string name="camera_status_error">相机异常</string>
     <string name="camera_lan_offline">未连接局域网 Wi-Fi</string>
     <string name="camera_lan_subtitle_active">%1$s · 局域网信令服务就绪</string>
+    <string name="camera_lan_subtitle_nsd">%1$s · 局域网 mDNS 自动发现已广播</string>
+    <string name="camera_lan_subtitle_connected">%1$s · 已连接：%2$s</string>
     <string name="camera_lan_subtitle_idle">%1$s · 点击底部开始按钮开启局域网监控</string>
     <string name="camera_viewers_online_format">%1$d 端在线</string>
     <string name="camera_viewers_waiting">等待接入</string>

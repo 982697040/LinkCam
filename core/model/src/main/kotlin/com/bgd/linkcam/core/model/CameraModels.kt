@@ -91,7 +91,9 @@ enum class MonitorServicePhase {
  * @property phase 当前监控服务运行阶段
  * @property localIpAddress 本机局域网 IPv4 地址；未连入局域网时为 null
  * @property signalingPort 当前信令监听端口
+ * @property isNsdAdvertising 是否已成功向局域网广播 mDNS/NSD 发现服务
  * @property connectedViewers 当前已连接的查看端数量
+ * @property connectedViewerName 当前已连接查看端的展示名称；无连接时为 null
  * @property lensFacing 当前生效的镜头朝向
  * @property isTorchEnabled 后置补光灯是否已开启
  * @property isTorchAvailable 当前镜头是否支持补光灯
@@ -104,7 +106,9 @@ data class MonitorSessionState(
     val phase: MonitorServicePhase = MonitorServicePhase.IDLE,
     val localIpAddress: String? = null,
     val signalingPort: Int = CameraStreamConfig.DEFAULT_SIGNALING_PORT,
+    val isNsdAdvertising: Boolean = false,
     val connectedViewers: Int = 0,
+    val connectedViewerName: String? = null,
     val lensFacing: CameraLensFacing = CameraLensFacing.BACK,
     val isTorchEnabled: Boolean = false,
     val isTorchAvailable: Boolean = true,

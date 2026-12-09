@@ -7,6 +7,8 @@
     <string name="camera_status_error">CAMERA ERROR</string>
     <string name="camera_lan_offline">No LAN Wi-Fi connection</string>
     <string name="camera_lan_subtitle_active">%1$s · LAN signaling ready</string>
+    <string name="camera_lan_subtitle_nsd">%1$s · LAN mDNS broadcast active</string>
+    <string name="camera_lan_subtitle_connected">%1$s · Connected: %2$s</string>
     <string name="camera_lan_subtitle_idle">%1$s · Tap Start to listen on LAN</string>
     <string name="camera_viewers_online_format">%1$d online</string>
     <string name="camera_viewers_waiting">Waiting</string>

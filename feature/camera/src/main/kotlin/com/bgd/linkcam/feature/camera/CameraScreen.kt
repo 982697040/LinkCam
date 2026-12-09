@@ -473,13 +473,34 @@ private fun CameraTopHud(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        val subtitleText = when {
+                            session.phase == MonitorServicePhase.ERROR && !session.errorMessage.isNullOrBlank() ->
+                                session.errorMessage.orEmpty()
+                            !session.connectedViewerName.isNullOrBlank() -> stringResource(
+                                R.string.camera_lan_subtitle_connected,
+                                uiState.config.deviceName,
+                                session.connectedViewerName.orEmpty(),
+                            )
+                            session.isServiceActive && session.isNsdAdvertising -> stringResource(
+                                R.string.camera_lan_subtitle_nsd,
+                                uiState.config.deviceName,
+                            )
+                            session.isServiceActive -> stringResource(
+                                R.string.camera_lan_subtitle_active,
+                                uiState.config.deviceName,
+                            )
+                            else -> stringResource(
+                                R.string.camera_lan_subtitle_idle,
+                                uiState.config.deviceName,
+                            )
+                        }
                         Text(
-                            text = if (session.isServiceActive) {
-                                stringResource(R.string.camera_lan_subtitle_active, uiState.config.deviceName)
+                            text = subtitleText,
+                            color = if (session.phase == MonitorServicePhase.ERROR) {
+                                CameraHudColors.StatusLiveRed
                             } else {
-                                stringResource(R.string.camera_lan_subtitle_idle, uiState.config.deviceName)
+                                CameraHudColors.HudOnScrimMuted
                             },
-                            color = CameraHudColors.HudOnScrimMuted,
                             style = MaterialTheme.typography.labelSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
