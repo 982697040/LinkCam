@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 应用名称（简体中文） -->
-    <string name="app_name">标准架构示例</string>
+    <string name="app_name">LinkCam 摄像端</string>
 </resources>

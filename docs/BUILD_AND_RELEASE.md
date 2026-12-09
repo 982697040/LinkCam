@@ -10,14 +10,14 @@
 
 | 插件 ID | 适用模块 | 自动注入的能力 |
 | --- | --- | --- |
-| `standard.android.application` | `:app` | AGP 9 应用插件、SDK 37/24、Java 11、BuildConfig、基础测试依赖 |
-| `standard.android.library` | `:core:*` | AGP 9 库插件、SDK 37/24、Java 11、`consumer-rules.pro`、全套单测依赖 |
-| `standard.android.compose` | `:app`, `:core:ui`, `:feature:*` | Compose Compiler 插件、Compose BOM、Material 3、Preview 工具链 |
-| `standard.android.hilt` | 需要 DI 的模块 | KSP + Hilt 插件与编译器（无 kapt） |
-| `standard.android.room` | `:core:database` | Room Gradle 插件、KSP、自动配置 `schemas/` 导出目录 |
-| `standard.android.feature` | 所有 `:feature:*` | 一键组合 Library + Compose + Hilt + Serialization + Navigation + 核心模块依赖 |
+| `linkcam.android.application` | `:app` | AGP 9 应用插件、SDK 37/24、Java 11、BuildConfig、基础测试依赖 |
+| `linkcam.android.library` | `:core:*` | AGP 9 库插件、SDK 37/24、Java 11、`consumer-rules.pro`、全套单测依赖 |
+| `linkcam.android.compose` | `:app`, `:core:ui`, `:feature:*` | Compose Compiler 插件、Compose BOM、Material 3、Preview 工具链 |
+| `linkcam.android.hilt` | 需要 DI 的模块 | KSP + Hilt 插件与编译器（无 kapt） |
+| `linkcam.android.room` | `:core:database` | Room Gradle 插件、KSP、自动配置 `schemas/` 导出目录 |
+| `linkcam.android.feature` | 所有 `:feature:*` | 一键组合 Library + Compose + Hilt + Serialization + Navigation + 核心模块依赖 |
 
-> 如需全局升级 `compileSdk`、`minSdk` 或 Java 版本，仅需修改 [`build-logic/convention/src/main/kotlin/com/bgd/standarddemo/buildlogic/ProjectExtensions.kt`](../build-logic/convention/src/main/kotlin/com/bgd/standarddemo/buildlogic/ProjectExtensions.kt) 一处即可生效全项目。
+> 如需全局升级 `compileSdk`、`minSdk` 或 Java 版本，仅需修改 [`build-logic/convention/src/main/kotlin/com/bgd/linkcam/buildlogic/ProjectExtensions.kt`](../build-logic/convention/src/main/kotlin/com/bgd/linkcam/buildlogic/ProjectExtensions.kt) 一处即可生效全项目。
 
 ---
 
@@ -27,9 +27,9 @@
 
 | Flavor | Application ID | 桌面显示名 | Version Suffix | 默认 Base URL |
 | --- | --- | --- | --- | --- |
-| `dev` | `com.bgd.standarddemo.dev` | `StandardDemo [DEV]` | `-dev` | `https://dev-api.example.com/` |
-| `staging` | `com.bgd.standarddemo.staging` | `StandardDemo [STAGING]` | `-staging` | `https://staging-api.example.com/` |
-| `prod` | `com.bgd.standarddemo` | `StandardDemo` | 无 | `https://api.example.com/` |
+| `dev` | `com.bgd.linkcam.dev` | `LinkCam [DEV]` | `-dev` | `https://dev-api.example.com/` |
+| `staging` | `com.bgd.linkcam.staging` | `LinkCam [STAGING]` | `-staging` | `https://staging-api.example.com/` |
+| `prod` | `com.bgd.linkcam` | `LinkCam` | 无 | `https://api.example.com/` |
 
 ### 构建变体（Build Variants）选择建议
 - **日常开发**：`devDebug`

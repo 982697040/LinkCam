@@ -15,17 +15,17 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.bgd.standarddemo.**$$serializer { *; }
--keepclassmembers class com.bgd.standarddemo.** {
+-keep,includedescriptorclasses class com.bgd.linkcam.**$$serializer { *; }
+-keepclassmembers class com.bgd.linkcam.** {
     *** Companion;
 }
--keepclasseswithmembers class com.bgd.standarddemo.** {
+-keepclasseswithmembers class com.bgd.linkcam.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
 # 3. 保留核心领域模型（:core:model）及网络响应壳，防止反射/序列化字段丢失
--keep class com.bgd.standarddemo.core.model.** { *; }
--keep class com.bgd.standarddemo.core.network.model.** { *; }
+-keep class com.bgd.linkcam.core.model.** { *; }
+-keep class com.bgd.linkcam.core.network.model.** { *; }
 
 # 4. 线上 Release 包自动移除普通调试日志调用（可选，与 Timber 配合）
 -assumenosideeffects class android.util.Log {

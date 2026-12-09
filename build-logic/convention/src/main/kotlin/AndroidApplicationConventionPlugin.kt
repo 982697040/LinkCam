@@ -1,6 +1,6 @@
 import com.android.build.api.dsl.ApplicationExtension
-import com.bgd.standarddemo.buildlogic.ProjectConfig
-import com.bgd.standarddemo.buildlogic.libs
+import com.bgd.linkcam.buildlogic.ProjectConfig
+import com.bgd.linkcam.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure

@@ -1,6 +1,6 @@
 # 架构设计文档（Architecture Guide）
 
-本文档阐述 `StandardDemo` 企业级 Android 框架的整体分层设计、模块依赖边界、数据流模型及核心基础设施设计原则。
+本文档阐述 `LinkCam` 企业级 Android 框架的整体分层设计、模块依赖边界、数据流模型及核心基础设施设计原则。
 
 ---
 
@@ -134,5 +134,5 @@ sequenceDiagram
 
 - **全量 KSP**：项目基于 AGP 9 内置 Kotlin，全面使用 KSP 替代已被淘汰的 kapt，大幅缩短编译耗时。
 - **配置解耦**：`:app` 的 `AppConfigModule` 将 `BuildConfig` 中的多环境参数包装为 `AppConfig` 和 `NetworkConfig` 注入容器；下层模块通过接口或纯数据模型消费配置，无需反向依赖 `:app`。
-- **资源复用**：`StandardApplication` 实现 Coil 3 `SingletonImageLoader.Factory`，通过 `dagger.Lazy<OkHttpClient>` 延迟复用网络层单例 `OkHttpClient`，避免冷启动主线程开销。
+- **资源复用**：`LinkCamApplication` 实现 Coil 3 `SingletonImageLoader.Factory`，通过 `dagger.Lazy<OkHttpClient>` 延迟复用网络层单例 `OkHttpClient`，避免冷启动主线程开销。
 - **调度器可测试性**：所有协程调度器通过 `@Dispatcher(AppDispatchers.IO / DEFAULT / MAIN)` 注入，严禁在代码中硬编码 `Dispatchers.IO`。

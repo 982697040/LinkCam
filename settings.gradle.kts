@@ -4,7 +4,7 @@
 // ==============================================================================
 
 pluginManagement {
-    // 引入内部构建逻辑复合构建，提供 standard.* 约定插件
+    // 引入内部构建逻辑复合构建，提供 linkcam.* 约定插件
     includeBuild("build-logic")
     repositories {
         google {
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 // 启用类型安全的项目模块访问器（例如 projects.core.ui 替代 project(":core:ui")）
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
-rootProject.name = "StandardDemo"
+rootProject.name = "LinkCam"
 
 // ---- 壳工程（应用入口）----
 include(":app")

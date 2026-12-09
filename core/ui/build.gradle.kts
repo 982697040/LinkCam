@@ -4,12 +4,12 @@
 // ==============================================================================
 
 plugins {
-    alias(libs.plugins.standard.android.library)
-    alias(libs.plugins.standard.android.compose)
+    alias(libs.plugins.linkcam.android.library)
+    alias(libs.plugins.linkcam.android.compose)
 }
 
 android {
-    namespace = "com.bgd.standarddemo.core.ui"
+    namespace = "com.bgd.linkcam.core.ui"
 }
 
 dependencies {

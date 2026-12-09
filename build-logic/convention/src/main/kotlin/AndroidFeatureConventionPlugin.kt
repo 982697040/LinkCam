@@ -1,4 +1,4 @@
-import com.bgd.standarddemo.buildlogic.libs
+import com.bgd.linkcam.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
@@ -16,9 +16,9 @@ import org.gradle.kotlin.dsl.dependencies
  */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
-        pluginManager.apply("standard.android.library")
-        pluginManager.apply("standard.android.compose")
-        pluginManager.apply("standard.android.hilt")
+        pluginManager.apply("linkcam.android.library")
+        pluginManager.apply("linkcam.android.compose")
+        pluginManager.apply("linkcam.android.hilt")
         pluginManager.apply("org.jetbrains.kotlin.plugin.serialization")
 
         dependencies {

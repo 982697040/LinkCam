@@ -13,20 +13,20 @@ include(":feature:profile")
 ```
 
 ### 第二步：创建模块构建文件与混淆占位文件
-创建 `feature/profile/build.gradle.kts`（复用 `standard.android.feature` 约定插件，无需重复写 Compose/Hilt/Navigation 配置）：
+创建 `feature/profile/build.gradle.kts`（复用 `linkcam.android.feature` 约定插件，无需重复写 Compose/Hilt/Navigation 配置）：
 ```kotlin
 plugins {
-    alias(libs.plugins.standard.android.feature)
+    alias(libs.plugins.linkcam.android.feature)
 }
 
 android {
-    namespace = "com.bgd.standarddemo.feature.profile"
+    namespace = "com.bgd.linkcam.feature.profile"
 }
 ```
 同时创建空文件 `feature/profile/consumer-rules.pro`（AGP 9 强制要求声明的混淆文件必须存在）。
 
 ### 第三步：按 MVI + Navigation 3 模板创建页面文件
-在 `feature/profile/src/main/kotlin/com/bgd/standarddemo/feature/profile/` 下创建：
+在 `feature/profile/src/main/kotlin/com/bgd/linkcam/feature/profile/` 下创建：
 1. `ProfileContract.kt`：定义 `ProfileUiState`、`ProfileUiIntent`、`ProfileUiEffect`。
 2. `ProfileViewModel.kt`：继承 `BaseViewModel<ProfileUiState, ProfileUiIntent, ProfileUiEffect>` 并标注 `@HiltViewModel`（若需接收导航参数，使用 `@HiltViewModel(assistedFactory = ...)` + `@AssistedInject`）。
 3. `ProfileScreen.kt`：拆分为 `ProfileRoute`（有状态）与 `ProfileScreen`（无状态 + `@Preview`）。
@@ -113,7 +113,7 @@ android {
 
 ## 6. 编写单元测试标准模板
 
-参考 [`feature/home/src/test/.../HomeViewModelTest.kt`](../feature/home/src/test/kotlin/com/bgd/standarddemo/feature/home/HomeViewModelTest.kt)：
+参考 [`feature/home/src/test/.../HomeViewModelTest.kt`](../feature/home/src/test/kotlin/com/bgd/linkcam/feature/home/HomeViewModelTest.kt)：
 - **优先使用 Fake 替代过度 Mock**：为 Repository、LocaleManager 编写轻量内存版 `Fake*`，减少测试脆弱性。
 - **使用 `StandardTestDispatcher`**：在 `@Before` 中通过 `Dispatchers.setMain(testDispatcher)` 接管主调度器，在 `@After` 中调用 `Dispatchers.resetMain()`。
 - **使用 Turbine 校验 Flow**：`viewModel.uiEffect.test { ... }` 可精准断言每一次状态或 `UiText` 副作用发射顺序。

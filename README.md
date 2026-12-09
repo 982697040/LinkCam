@@ -1,6 +1,6 @@
-# StandardDemo — 企业级标准 Android 空项目架构基座
+# LinkCam — Android 局域网监控与双向语音对讲系统（摄像端）
 
-> 基于 **AGP 9 + Gradle 9 + Kotlin 2.4 + Jetpack Compose (Material 3) + Hilt (KSP) + Room + DataStore + Retrofit/OkHttp + 多模块 Clean Architecture + MVI/UDF** 打造的企业级标准 Android 开发脚手架。
+> 基于 **AGP 9 + Gradle 9 + Kotlin 2.4 + Jetpack Compose (Material 3) + Hilt (KSP) + Room + DataStore + Retrofit/OkHttp + 多模块 Clean Architecture + MVI/UDF** 构建的局域网监控摄像端 Android 应用。
 
 ---
 
@@ -27,8 +27,8 @@
 ## 2. 项目模块拓扑
 
 ```text
-StandardDemo/
-├── build-logic/                 # Gradle 复合构建约定插件（standard.android.*）
+LinkCam/
+├── build-logic/                 # Gradle 复合构建约定插件（linkcam.android.*）
 │   └── convention/
 ├── app/                         # 壳工程（Application、MainActivity、全局导航、多环境 Flavor）
 ├── core/                        # 核心基础设施层（按职责拆分，严禁循环依赖）
@@ -77,7 +77,7 @@ StandardDemo/
 ./gradlew check
 ```
 
-> **多环境并存提示**：`dev`（`.dev`）、`staging`（`.staging`）、`prod` 三个构建风味具有不同的 `applicationIdSuffix` 和桌面展示名（`StandardDemo [DEV]` 等），支持在同一台测试机上同时安装并排对比。
+> **多环境并存提示**：`dev`（`.dev`）、`staging`（`.staging`）、`prod` 三个构建风味具有不同的 `applicationIdSuffix` 和桌面展示名（`LinkCam [DEV]` 等），支持在同一台测试机上同时安装并排对比。
 
 ---
 

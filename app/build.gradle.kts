@@ -1,21 +1,21 @@
 // ==============================================================================
 // :app 壳工程模块构建配置
 // 职责：应用装配入口、多环境 Flavor 配置、版本管理、混淆优化及聚合业务 Feature 模块。
-// 通用编译配置已由 standard.android.* 约定插件自动注入。
+// 通用编译配置已由 linkcam.android.* 约定插件自动注入。
 // ==============================================================================
 
 plugins {
-    alias(libs.plugins.standard.android.application)
-    alias(libs.plugins.standard.android.compose)
-    alias(libs.plugins.standard.android.hilt)
+    alias(libs.plugins.linkcam.android.application)
+    alias(libs.plugins.linkcam.android.compose)
+    alias(libs.plugins.linkcam.android.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "com.bgd.standarddemo"
+    namespace = "com.bgd.linkcam"
 
     defaultConfig {
-        applicationId = "com.bgd.standarddemo"
+        applicationId = "com.bgd.linkcam"
         versionCode = 1
         versionName = "1.0.0"
     }
@@ -27,7 +27,7 @@ android {
             dimension = "environment"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            manifestPlaceholders["appName"] = "StandardDemo [DEV]"
+            manifestPlaceholders["appName"] = "LinkCam [DEV]"
             buildConfigField("String", "ENV_NAME", "\"DEV\"")
             buildConfigField("String", "BASE_URL", "\"https://dev-api.example.com/\"")
         }
@@ -35,7 +35,7 @@ android {
             dimension = "environment"
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
-            manifestPlaceholders["appName"] = "StandardDemo [STAGING]"
+            manifestPlaceholders["appName"] = "LinkCam [STAGING]"
             buildConfigField("String", "ENV_NAME", "\"STAGING\"")
             buildConfigField("String", "BASE_URL", "\"https://staging-api.example.com/\"")
         }

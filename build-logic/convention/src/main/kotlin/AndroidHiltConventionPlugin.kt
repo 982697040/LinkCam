@@ -1,4 +1,4 @@
-import com.bgd.standarddemo.buildlogic.libs
+import com.bgd.linkcam.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies

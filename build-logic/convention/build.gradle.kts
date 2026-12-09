@@ -10,7 +10,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.bgd.standarddemo.buildlogic"
+group = "com.bgd.linkcam.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -34,27 +34,27 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "standard.android.application"
+            id = "linkcam.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "standard.android.library"
+            id = "linkcam.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidCompose") {
-            id = "standard.android.compose"
+            id = "linkcam.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("androidHilt") {
-            id = "standard.android.hilt"
+            id = "linkcam.android.hilt"
             implementationClass = "AndroidHiltConventionPlugin"
         }
         register("androidRoom") {
-            id = "standard.android.room"
+            id = "linkcam.android.room"
             implementationClass = "AndroidRoomConventionPlugin"
         }
         register("androidFeature") {
-            id = "standard.android.feature"
+            id = "linkcam.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
     }

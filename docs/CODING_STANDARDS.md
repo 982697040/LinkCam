@@ -8,9 +8,9 @@
 
 ### 1.1 模块与包名映射
 每个模块的 `namespace` 必须与模块 Gradle 路径严格一致，防止多模块资源或 R 类冲突：
-- `:app` -> `com.bgd.standarddemo`
-- `:core:<name>` -> `com.bgd.standarddemo.core.<name>`
-- `:feature:<name>` -> `com.bgd.standarddemo.feature.<name>`
+- `:app` -> `com.bgd.linkcam`
+- `:core:<name>` -> `com.bgd.linkcam.core.<name>`
+- `:feature:<name>` -> `com.bgd.linkcam.feature.<name>`
 
 ### 1.2 核心类命名约定
 

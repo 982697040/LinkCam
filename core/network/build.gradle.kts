@@ -4,13 +4,13 @@
 // ==============================================================================
 
 plugins {
-    alias(libs.plugins.standard.android.library)
-    alias(libs.plugins.standard.android.hilt)
+    alias(libs.plugins.linkcam.android.library)
+    alias(libs.plugins.linkcam.android.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "com.bgd.standarddemo.core.network"
+    namespace = "com.bgd.linkcam.core.network"
 }
 
 dependencies {

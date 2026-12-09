@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 应用名称（默认英文兜底） -->
-    <string name="app_name">StandardDemo</string>
+    <string name="app_name">LinkCam</string>
 </resources>

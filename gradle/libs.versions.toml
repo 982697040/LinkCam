@@ -130,9 +130,9 @@ hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 room = { id = "androidx.room", version.ref = "room" }
 
 # ---- 项目内部约定插件（定义在 build-logic/convention 中）----
-standard-android-application = { id = "standard.android.application" }
-standard-android-library = { id = "standard.android.library" }
-standard-android-compose = { id = "standard.android.compose" }
-standard-android-hilt = { id = "standard.android.hilt" }
-standard-android-room = { id = "standard.android.room" }
-standard-android-feature = { id = "standard.android.feature" }
+linkcam-android-application = { id = "linkcam.android.application" }
+linkcam-android-library = { id = "linkcam.android.library" }
+linkcam-android-compose = { id = "linkcam.android.compose" }
+linkcam-android-hilt = { id = "linkcam.android.hilt" }
+linkcam-android-room = { id = "linkcam.android.room" }
+linkcam-android-feature = { id = "linkcam.android.feature" }
