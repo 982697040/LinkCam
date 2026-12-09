@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="11" />
+    <bytecodeTargetLevel target="11">
+      <module name="StandardDemo.app" target="25" />
+      <module name="StandardDemo.core.common" target="25" />
+      <module name="StandardDemo.core.data" target="25" />
+      <module name="StandardDemo.core.database" target="25" />
+      <module name="StandardDemo.core.network" target="25" />
+      <module name="StandardDemo.core.ui" target="25" />
+      <module name="StandardDemo.feature.home" target="25" />
+    </bytecodeTargetLevel>
   </component>
 </project>

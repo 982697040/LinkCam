@@ -37,6 +37,10 @@ okhttp = "5.5.1"
 room = "2.8.5"
 datastore = "1.3.0"
 
+# ---- 音视频与局域网信令 ----
+streamWebrtc = "1.3.10"
+javaWebsocket = "1.6.0"
+
 # ---- 图片与日志 ----
 coil = "3.6.3"
 timber = "5.0.1"
@@ -98,6 +102,10 @@ room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "
 room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# ---- 音视频与局域网信令 ----
+stream-webrtc-android = { group = "io.getstream", name = "stream-webrtc-android", version.ref = "streamWebrtc" }
+java-websocket = { group = "org.java-websocket", name = "Java-WebSocket", version.ref = "javaWebsocket" }
 
 # ---- 图片与日志 ----
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }

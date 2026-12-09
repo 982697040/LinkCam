@@ -70,9 +70,11 @@ dependencies {
     implementation(projects.core.network)
     implementation(projects.core.database)
     implementation(projects.core.data)
+    implementation(projects.core.media)
     implementation(projects.core.ui)
 
     // ---- 业务功能模块（新增 Feature 模块后在此处注册依赖）----
+    implementation(projects.feature.camera)
     implementation(projects.feature.home)
 
     // ---- 壳工程专属 AndroidX 与 Navigation 3 依赖 ----

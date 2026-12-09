@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Status & Top HUD -->
+    <string name="camera_status_live_format">LIVE  %1$s</string>
+    <string name="camera_status_listening_format">READY  %1$s</string>
+    <string name="camera_status_standby">STANDBY</string>
+    <string name="camera_status_error">CAMERA ERROR</string>
+    <string name="camera_lan_offline">No LAN Wi-Fi connection</string>
+    <string name="camera_lan_subtitle_active">%1$s · LAN signaling ready</string>
+    <string name="camera_lan_subtitle_idle">%1$s · Tap Start to listen on LAN</string>
+    <string name="camera_viewers_online_format">%1$d online</string>
+    <string name="camera_viewers_waiting">Waiting</string>
+    <string name="camera_cd_settings">Camera settings</string>
+    <string name="camera_cd_refresh_ip">Refresh LAN address</string>
+
+    <!-- Intercom & Bottom Control Dock -->
+    <string name="camera_intercom_active">Two-way voice intercom active · Hardware AEC on</string>
+    <string name="camera_intercom_ready">Mic ready · Two-way intercom prepared</string>
+    <string name="camera_intercom_muted">Microphone muted</string>
+    <string name="camera_action_black_screen">Blackout</string>
+    <string name="camera_action_mic_on">Mic On</string>
+    <string name="camera_action_mic_muted">Muted</string>
+    <string name="camera_action_start_service">Start</string>
+    <string name="camera_action_stop_service">Stop</string>
+    <string name="camera_action_switch_lens">Flip</string>
+    <string name="camera_action_torch_on">Torch On</string>
+    <string name="camera_action_torch_off">Torch</string>
+
+    <!-- Power-Save Black Screen -->
+    <string name="camera_black_screen_status_active">Monitoring active · %1$d viewer(s) · Battery %2$d%%</string>
+    <string name="camera_black_screen_status_charging">Monitoring active · %1$d viewer(s) · Charging %2$d%%</string>
+    <string name="camera_black_screen_status_preview">Power-save screen · Preview paused · Battery %1$d%%</string>
+    <string name="camera_black_screen_exit_hint">Double-tap anywhere to exit power-save blackout</string>
+
+    <!-- Permission Onboarding -->
+    <string name="camera_permission_title">Enable Camera &amp; Microphone</string>
+    <string name="camera_permission_description">LinkCam needs camera and microphone permissions to capture local LAN video surveillance and two-way voice intercom. All media stays strictly inside your local Wi-Fi network.</string>
+    <string name="camera_permission_grant">Grant Permissions</string>
+    <string name="camera_permission_open_settings">Open System Settings</string>
+
+    <!-- Settings Bottom Sheet -->
+    <string name="camera_settings_title">Camera Console Settings</string>
+    <string name="camera_settings_device_name">Device Name</string>
+    <string name="camera_settings_port">LAN Signaling Port</string>
+    <string name="camera_settings_port_hint">1024–65535 (default 8080)</string>
+    <string name="camera_settings_save_network">Apply Name &amp; Port</string>
+    <string name="camera_settings_resolution">Video Resolution</string>
+    <string name="camera_settings_fps">Frame Rate</string>
+    <string name="camera_settings_fps_value_format">%1$d fps</string>
+    <string name="camera_settings_battery_title">Keep Alive in Background</string>
+    <string name="camera_settings_battery_desc">Exclude LinkCam from battery optimization to prevent disconnections when screen is off</string>
+    <string name="camera_settings_battery_button">Configure</string>
+
+    <!-- Feedback Messages -->
+    <string name="camera_torch_unavailable">Torch control is unavailable on this lens or while Camera2 holds the hardware</string>
+    <string name="camera_ip_refreshed_format">LAN address: %1$s</string>
+    <string name="camera_ip_not_found">No Wi-Fi LAN IPv4 address detected</string>
+    <string name="camera_settings_saved">Camera network settings saved</string>
+    <string name="camera_port_invalid">Port must be between 1024 and 65535</string>
+    <string name="camera_preview_placeholder_title">Local Camera Preview</string>
+</resources>

@@ -46,7 +46,9 @@ include(":core:common")
 include(":core:network")
 include(":core:database")
 include(":core:data")
+include(":core:media")
 include(":core:ui")
 
 // ---- 业务功能层（按业务域横向拆分，Feature 之间禁止互相依赖）----
 include(":feature:home")
+include(":feature:camera")

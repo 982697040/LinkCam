@@ -1,5 +1,9 @@
 package com.bgd.linkcam.core.data.di
 
+import com.bgd.linkcam.core.data.repository.CameraConfigRepository
+import com.bgd.linkcam.core.data.repository.CameraMonitorRepository
+import com.bgd.linkcam.core.data.repository.DefaultCameraConfigRepository
+import com.bgd.linkcam.core.data.repository.DefaultCameraMonitorRepository
 import com.bgd.linkcam.core.data.repository.DefaultSampleRepository
 import com.bgd.linkcam.core.data.repository.DefaultUserPreferencesRepository
 import com.bgd.linkcam.core.data.repository.SampleRepository
@@ -29,4 +33,16 @@ abstract class DataModule {
     abstract fun bindSampleRepository(
         impl: DefaultSampleRepository,
     ): SampleRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCameraConfigRepository(
+        impl: DefaultCameraConfigRepository,
+    ): CameraConfigRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCameraMonitorRepository(
+        impl: DefaultCameraMonitorRepository,
+    ): CameraMonitorRepository
 }

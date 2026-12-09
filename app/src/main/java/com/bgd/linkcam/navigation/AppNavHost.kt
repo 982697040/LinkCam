@@ -11,7 +11,7 @@ import com.bgd.linkcam.core.ui.navigation.EntryProviderInstaller
 import com.bgd.linkcam.core.ui.navigation.Navigator
 import com.bgd.linkcam.core.ui.navigation.rememberNavigationState
 import com.bgd.linkcam.core.ui.navigation.toEntries
-import com.bgd.linkcam.feature.home.navigation.HomeRouteKey
+import com.bgd.linkcam.feature.camera.navigation.CameraRouteKey
 
 /**
  * 应用全局 Navigation 3 导航宿主（Single-Activity 架构核心路由器）
@@ -30,11 +30,10 @@ fun AppNavHost(
     entryProviderInstallers: Set<EntryProviderInstaller>,
     modifier: Modifier = Modifier,
 ) {
-    // 若后续接入底部导航栏（如 Home / Message / Profile），在此补充顶级路由集合即可自动获得独立多回退栈
-    val topLevelRoutes: Set<NavKey> = remember { setOf(HomeRouteKey) }
+    val topLevelRoutes: Set<NavKey> = remember { setOf(CameraRouteKey) }
 
     val navigationState = rememberNavigationState(
-        startRoute = HomeRouteKey,
+        startRoute = CameraRouteKey,
         topLevelRoutes = topLevelRoutes,
     )
     val navigator = remember(navigationState) { Navigator(navigationState) }

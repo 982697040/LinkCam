@@ -60,3 +60,30 @@ val BrandOutlineDark = Color(0xFF334155)
 
 val BrandErrorDark = Color(0xFFF87171)
 val BrandOnErrorDark = Color(0xFF450A0A)
+
+// ---- 摄像端取景器与省电黑屏语义色 Token ----
+object CameraHudColors {
+    /** 取景器无信号时的深色渐变背景起止色 */
+    val ViewfinderBackdropTop = Color(0xFF0F172A)
+    val ViewfinderBackdropMiddle = Color(0xFF1E293B)
+    val ViewfinderBackdropBottom = Color(0xFF0B1120)
+
+    /** 伪黑屏 OLED 纯黑背景（像素关闭省电） */
+    val PowerSavePureBlack = Color(0xFF000000)
+
+    /** 取景器浮层半透明深色底板与文字色 */
+    val HudScrim = Color(0x8C000000)
+    val HudDockScrim = Color(0xAD000000)
+    val HudOnScrim = Color(0xFFFFFFFF)
+    val HudOnScrimMuted = Color(0xB8FFFFFF)
+    val HudControlInactive = Color(0x1FFFFFFF)
+
+    /** 监控状态语义指示色 */
+    val StatusLiveRed = Color(0xFFEF4444)
+    val StatusStopAction = Color(0xFFDC2626)
+    val StatusOnlineGreen = Color(0xFF22C55E)
+    val StatusStandbyAmber = Color(0xFFF59E0B)
+    val StatusWifiAccent = Color(0xFF5EEAD4)
+    val StatusBadgeContainer = Color(0xD90F766E)
+    val StatusBadgeText = Color(0xFFCCFBF1)
+}

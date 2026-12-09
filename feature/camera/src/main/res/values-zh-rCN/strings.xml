@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 顶部状态浮层 -->
+    <string name="camera_status_live_format">推流中  %1$s</string>
+    <string name="camera_status_listening_format">监听中  %1$s</string>
+    <string name="camera_status_standby">本地待机</string>
+    <string name="camera_status_error">相机异常</string>
+    <string name="camera_lan_offline">未连接局域网 Wi-Fi</string>
+    <string name="camera_lan_subtitle_active">%1$s · 局域网信令服务就绪</string>
+    <string name="camera_lan_subtitle_idle">%1$s · 点击底部开始按钮开启局域网监控</string>
+    <string name="camera_viewers_online_format">%1$d 端在线</string>
+    <string name="camera_viewers_waiting">等待接入</string>
+    <string name="camera_cd_settings">摄像端参数设置</string>
+    <string name="camera_cd_refresh_ip">刷新局域网地址</string>
+
+    <!-- 对讲提示与底部主控栏 -->
+    <string name="camera_intercom_active">双向语音对讲已连接 · 硬件回声消除已开启</string>
+    <string name="camera_intercom_ready">麦克风就绪 · 支持双向语音对讲</string>
+    <string name="camera_intercom_muted">本地麦克风已静音</string>
+    <string name="camera_action_black_screen">省电黑屏</string>
+    <string name="camera_action_mic_on">麦克风开</string>
+    <string name="camera_action_mic_muted">已静音</string>
+    <string name="camera_action_start_service">开启监控</string>
+    <string name="camera_action_stop_service">停止服务</string>
+    <string name="camera_action_switch_lens">切镜头</string>
+    <string name="camera_action_torch_on">补光开</string>
+    <string name="camera_action_torch_off">补光灯</string>
+
+    <!-- 伪黑屏防烧屏省电层 -->
+    <string name="camera_black_screen_status_active">监控运行中 · %1$d 端在线 · 电量 %2$d%%</string>
+    <string name="camera_black_screen_status_charging">监控运行中 · %1$d 端在线 · 充电中 %2$d%%</string>
+    <string name="camera_black_screen_status_preview">伪黑屏省电中 · 本地预览已暂停 · 电量 %1$d%%</string>
+    <string name="camera_black_screen_exit_hint">双击屏幕任意位置退出省电黑屏（防烧屏像素已定时微移）</string>
+
+    <!-- 权限引导页 -->
+    <string name="camera_permission_title">开启相机与麦克风权限</string>
+    <string name="camera_permission_description">LinkCam 需要摄像头与麦克风权限用于局域网实时监控和双向语音对讲。所有音视频数据仅在你的本地 Wi-Fi 局域网内直连传输。</string>
+    <string name="camera_permission_grant">立即授权</string>
+    <string name="camera_permission_open_settings">前往系统设置</string>
+
+    <!-- 参数设置抽屉 -->
+    <string name="camera_settings_title">摄像端参数设置</string>
+    <string name="camera_settings_device_name">局域网设备名称</string>
+    <string name="camera_settings_port">局域网信令端口</string>
+    <string name="camera_settings_port_hint">范围 1024–65535（默认 8080）</string>
+    <string name="camera_settings_save_network">保存名称与端口</string>
+    <string name="camera_settings_resolution">视频分辨率</string>
+    <string name="camera_settings_fps">目标帧率</string>
+    <string name="camera_settings_fps_value_format">%1$d fps</string>
+    <string name="camera_settings_battery_title">后台与息屏保活优化</string>
+    <string name="camera_settings_battery_desc">将 LinkCam 移出电池优化名单，降低息屏或长时间挂机时断流风险</string>
+    <string name="camera_settings_battery_button">去设置</string>
+
+    <!-- 提示文案 -->
+    <string name="camera_torch_unavailable">当前镜头不支持补光灯，或该机型 Camera2 采集期间不允许独立开关闪光灯</string>
+    <string name="camera_ip_refreshed_format">局域网地址已刷新：%1$s</string>
+    <string name="camera_ip_not_found">未检测到局域网 Wi-Fi IPv4 地址，请检查网络连接</string>
+    <string name="camera_settings_saved">设备名称与监听端口已保存</string>
+    <string name="camera_port_invalid">端口号需在 1024 至 65535 之间</string>
+    <string name="camera_preview_placeholder_title">本地相机实时预览</string>
+</resources>
